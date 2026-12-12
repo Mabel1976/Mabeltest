@@ -1,170 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Discover vertical farming: how indoor farms grow fresh food in stacked layers using less land and carefully managed resources." />
-  <title>Vertical Farming | Growing Up, Growing Smart</title>
-  <style>
-    :root {
-      --forest: #123d2b;
-      --green: #26734d;
-      --lime: #c9ef83;
-      --mint: #eaf4e9;
-      --cream: #f8f8f1;
-      --ink: #183329;
-      --muted: #64766b;
-      --white: #fff;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--ink); background: var(--cream); line-height: 1.6; }
-    a { color: inherit; text-decoration: none; }
-    .nav { display:flex; justify-content:space-between; align-items:center; max-width:1180px; margin:auto; padding:22px 26px; }
-    .brand { font-weight:850; letter-spacing:-.04em; font-size:1.2rem; color:var(--forest); }
-    .brand span { color:var(--green); }
-    .nav-links { display:flex; gap:26px; color:var(--muted); font-size:.92rem; }
-    .nav-links a:hover { color:var(--green); }
-    .hero { background: radial-gradient(circle at 80% 20%, #3f8b5d 0, transparent 32%), linear-gradient(120deg, #103b29, #1d5c3d 70%, #2c754b); color:white; overflow:hidden; }
-    .hero-inner { max-width:1180px; margin:auto; padding:88px 26px 96px; display:grid; grid-template-columns:1.15fr .85fr; align-items:center; gap:50px; }
-    .eyebrow { color:var(--lime); text-transform:uppercase; letter-spacing:.16em; font-size:.75rem; font-weight:800; }
-    h1 { font-size:clamp(3rem, 6vw, 5.6rem); line-height:.98; letter-spacing:-.065em; margin:18px 0 24px; max-width:720px; }
-    .hero p { color:#e0eee3; font-size:1.12rem; max-width:590px; }
-    .actions { display:flex; gap:14px; flex-wrap:wrap; margin-top:30px; }
-    .btn { display:inline-block; padding:13px 21px; border-radius:999px; font-weight:750; background:var(--lime); color:var(--forest); }
-    .btn.secondary { border:1px solid #ffffff70; color:white; background:transparent; }
-    .farm-art { min-height:350px; position:relative; display:grid; place-items:center; }
-    .sun { position:absolute; width:240px; height:240px; border-radius:50%; background:#c9ef83; opacity:.16; }
-    .tower { position:relative; width:230px; height:290px; border:8px solid #d9ead6; border-bottom:0; border-radius:18px 18px 0 0; display:flex; flex-direction:column; justify-content:space-evenly; padding:12px; filter:drop-shadow(0 20px 25px #06241570); }
-    .shelf { height:9px; background:#d9ead6; border-radius:10px; position:relative; }
-    .plant-row { display:flex; justify-content:space-around; margin-top:-12px; }
-    .plant { font-size:2.6rem; filter:drop-shadow(0 5px 3px #092b1c55); }
-    .stats { max-width:1060px; margin:-34px auto 0; position:relative; display:grid; grid-template-columns:repeat(3,1fr); background:white; border-radius:18px; box-shadow:0 18px 55px #173b2512; padding:28px; }
-    .stat { text-align:center; padding:8px 18px; border-right:1px solid #e6eee6; }
-    .stat:last-child { border:0; }
-    .stat strong { display:block; color:var(--green); font-size:2rem; letter-spacing:-.05em; }
-    .stat span { color:var(--muted); font-size:.88rem; }
-    section { max-width:1128px; margin:auto; padding:86px 26px; }
-    .section-label { color:var(--green); text-transform:uppercase; letter-spacing:.14em; font-size:.75rem; font-weight:850; }
-    h2 { color:var(--forest); font-size:clamp(2rem,4vw,3.2rem); line-height:1.08; letter-spacing:-.05em; margin:12px 0 18px; }
-    .intro { max-width:680px; color:var(--muted); font-size:1.06rem; }
-    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:36px; }
-    .card { background:white; border:1px solid #e6eee5; border-radius:18px; padding:26px; }
-    .icon { width:48px; height:48px; border-radius:14px; display:grid; place-items:center; background:var(--mint); font-size:1.55rem; }
-    .card h3 { color:var(--forest); margin:17px 0 8px; }
-    .card p { color:var(--muted); margin:0; font-size:.95rem; }
-    .how { background:var(--mint); }
-    .how-inner { max-width:1128px; margin:auto; padding:82px 26px; }
-    .steps { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:34px; }
-    .step { background:#ffffffb8; border-radius:16px; padding:22px; }
-    .number { color:var(--green); font-weight:900; font-size:.85rem; }
-    .step h3 { margin:10px 0 6px; color:var(--forest); }
-    .step p { color:var(--muted); font-size:.92rem; margin:0; }
-    .balance { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:34px; }
-    .balance article { padding:28px; border-radius:18px; background:white; border:1px solid #e6eee5; }
-    .balance h3 { margin-top:0; color:var(--forest); }
-    .balance ul { padding-left:20px; color:var(--muted); }
-    .balance li { margin:9px 0; }
-    .cta { max-width:1128px; margin:0 auto 80px; padding:48px; border-radius:24px; background:var(--forest); color:white; display:flex; justify-content:space-between; align-items:center; gap:24px; }
-    .cta h2 { color:white; margin:0 0 8px; font-size:2.2rem; }
-    .cta p { color:#d5e5d8; margin:0; }
-    footer { border-top:1px solid #e4ebe2; padding:25px; text-align:center; color:var(--muted); font-size:.85rem; }
-    @media (max-width:760px) {
-      .nav-links { display:none; }
-      .hero-inner { grid-template-columns:1fr; padding-top:64px; }
-      .farm-art { min-height:280px; }
-      .stats { margin:18px 18px 0; grid-template-columns:1fr; padding:14px; }
-      .stat { border-right:0; border-bottom:1px solid #e6eee6; }
-      .stat:last-child { border:0; }
-      .cards, .steps, .balance { grid-template-columns:1fr; }
-      .cta { margin:0 18px 55px; padding:30px; flex-direction:column; align-items:flex-start; }
-      section { padding-top:64px; padding-bottom:64px; }
-    }
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Descubre la agricultura vertical: cultivos en capas dentro de entornos controlados para aprovechar mejor el espacio y los recursos.">
+<title>Agricultura vertical | Cultivar hacia arriba, cultivar mejor</title>
+<style>
+:root{--forest:#123d2b;--green:#26734d;--lime:#c9ef83;--mint:#eaf4e9;--cream:#f8f8f1;--ink:#183329;--muted:#64766b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--cream);line-height:1.6}a{color:inherit;text-decoration:none}
+.nav{display:flex;justify-content:space-between;align-items:center;max-width:1180px;margin:auto;padding:22px 26px}.brand{font-weight:850;letter-spacing:-.04em;font-size:1.2rem;color:var(--forest)}.brand span{color:var(--green)}.nav-links{display:flex;gap:26px;color:var(--muted);font-size:.92rem}.nav-links a:hover{color:var(--green)}
+.hero{background:radial-gradient(circle at 80% 20%,#3f8b5d 0,transparent 32%),linear-gradient(120deg,#103b29,#1d5c3d 70%,#2c754b);color:white;overflow:hidden}.hero-inner{max-width:1180px;margin:auto;padding:88px 26px 96px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:50px}.eyebrow{color:var(--lime);text-transform:uppercase;letter-spacing:.16em;font-size:.75rem;font-weight:800}h1{font-size:clamp(3rem,6vw,5.6rem);line-height:.98;letter-spacing:-.065em;margin:18px 0 24px;max-width:720px}.hero p{color:#e0eee3;font-size:1.12rem;max-width:590px}.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-block;padding:13px 21px;border-radius:999px;font-weight:750;background:var(--lime);color:var(--forest)}.btn.secondary{border:1px solid #ffffff70;color:white;background:transparent}
+.farm-art{min-height:350px;position:relative;display:grid;place-items:center}.sun{position:absolute;width:240px;height:240px;border-radius:50%;background:#c9ef83;opacity:.16}.tower{position:relative;width:230px;height:290px;border:8px solid #d9ead6;border-bottom:0;border-radius:18px 18px 0 0;display:flex;flex-direction:column;justify-content:space-evenly;padding:12px;filter:drop-shadow(0 20px 25px #06241570)}.shelf{height:9px;background:#d9ead6;border-radius:10px}.plant-row{display:flex;justify-content:space-around;margin-top:-12px}.plant{font-size:2.6rem;filter:drop-shadow(0 5px 3px #092b1c55)}
+.stats{max-width:1060px;margin:-34px auto 0;position:relative;display:grid;grid-template-columns:repeat(3,1fr);background:white;border-radius:18px;box-shadow:0 18px 55px #173b2512;padding:28px}.stat{text-align:center;padding:8px 18px;border-right:1px solid #e6eee6}.stat:last-child{border:0}.stat strong{display:block;color:var(--green);font-size:2rem;letter-spacing:-.05em}.stat span{color:var(--muted);font-size:.88rem}
+section{max-width:1128px;margin:auto;padding:86px 26px}.section-label{color:var(--green);text-transform:uppercase;letter-spacing:.14em;font-size:.75rem;font-weight:850}h2{color:var(--forest);font-size:clamp(2rem,4vw,3.2rem);line-height:1.08;letter-spacing:-.05em;margin:12px 0 18px}.intro{max-width:680px;color:var(--muted);font-size:1.06rem}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}.card{background:white;border:1px solid #e6eee5;border-radius:18px;padding:26px}.icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--mint);font-size:1.55rem}.card h3{color:var(--forest);margin:17px 0 8px}.card p{color:var(--muted);margin:0;font-size:.95rem}
+.how{background:var(--mint)}.how-inner{max-width:1128px;margin:auto;padding:82px 26px}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}.step{background:#ffffffb8;border-radius:16px;padding:22px}.number{color:var(--green);font-weight:900;font-size:.85rem}.step h3{margin:10px 0 6px;color:var(--forest)}.step p{color:var(--muted);font-size:.92rem;margin:0}.balance{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:34px}.balance article{padding:28px;border-radius:18px;background:white;border:1px solid #e6eee5}.balance h3{margin-top:0;color:var(--forest)}.balance ul{padding-left:20px;color:var(--muted)}.balance li{margin:9px 0}
+.cta{max-width:1128px;margin:0 auto 80px;padding:48px;border-radius:24px;background:var(--forest);color:white;display:flex;justify-content:space-between;align-items:center;gap:24px}.cta h2{color:white;margin:0 0 8px;font-size:2.2rem}.cta p{color:#d5e5d8;margin:0}footer{border-top:1px solid #e4ebe2;padding:25px;text-align:center;color:var(--muted);font-size:.85rem}.lang{font-size:.86rem;font-weight:750;color:var(--lime);border:1px solid #ffffff55;padding:7px 12px;border-radius:99px}
+@media(max-width:760px){.nav-links{display:none}.hero-inner{grid-template-columns:1fr;padding-top:64px}.farm-art{min-height:280px}.stats{margin:18px 18px 0;grid-template-columns:1fr;padding:14px}.stat{border-right:0;border-bottom:1px solid #e6eee6}.stat:last-child{border:0}.cards,.steps,.balance{grid-template-columns:1fr}.cta{margin:0 18px 55px;padding:30px;flex-direction:column;align-items:flex-start}section{padding-top:64px;padding-bottom:64px}}
+</style>
 </head>
 <body>
-  <header class="hero" id="top">
-    <nav class="nav">
-      <a class="brand" href="#top">ROOT<span>/</span>RISE</a>
-      <div class="nav-links">
-        <a href="#about">What it is</a><a href="#systems">How it works</a><a href="#benefits">Benefits & challenges</a>
-      </div>
-    </nav>
-    <div class="hero-inner">
-      <div>
-        <div class="eyebrow">The future of food is growing</div>
-        <h1>Growing up.<br/>Growing smart.</h1>
-        <p>Vertical farming grows crops in stacked layers, often inside controlled environments. It brings fresh food closer to the people who eat it while making smarter use of space.</p>
-        <div class="actions">
-          <a class="btn" href="#about">Explore vertical farming ↓</a>
-          <a class="btn secondary" href="#benefits">See the big picture</a>
-        </div>
-      </div>
-      <div class="farm-art" aria-label="Illustration of plants growing on vertical shelves">
-        <div class="sun"></div>
-        <div class="tower">
-          <div class="plant-row"><span class="plant">🌱</span><span class="plant">🥬</span><span class="plant">🌿</span></div><div class="shelf"></div>
-          <div class="plant-row"><span class="plant">🥬</span><span class="plant">🌱</span><span class="plant">🌿</span></div><div class="shelf"></div>
-          <div class="plant-row"><span class="plant">🌿</span><span class="plant">🥬</span><span class="plant">🌱</span></div><div class="shelf"></div>
-          <div class="plant-row"><span class="plant">🌱</span><span class="plant">🌿</span><span class="plant">🥬</span></div>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <div class="stats" aria-label="Key features">
-    <div class="stat"><strong>Less land</strong><span>Grow vertically instead of spreading out</span></div>
-    <div class="stat"><strong>Closer food</strong><span>Potentially shorter journeys to customers</span></div>
-    <div class="stat"><strong>More control</strong><span>Manage light, water and climate indoors</span></div>
-  </div>
-
-  <main>
-    <section id="about">
-      <div class="section-label">01 / The concept</div>
-      <h2>What is vertical farming?</h2>
-      <p class="intro">It is a way of producing crops in vertically stacked layers, usually in a building, greenhouse or shipping-container farm. Instead of relying entirely on outdoor fields, growers manage important conditions such as lighting, temperature, humidity and nutrients.</p>
-      <div class="cards">
-        <article class="card"><div class="icon">🏙️</div><h3>Farms in new places</h3><p>Unused buildings and urban spaces can become productive growing environments, bringing agriculture closer to cities.</p></article>
-        <article class="card"><div class="icon">💧</div><h3>Water with precision</h3><p>Many systems recirculate water and deliver it directly to plant roots, helping reduce water use compared with some conventional methods.</p></article>
-        <article class="card"><div class="icon">💡</div><h3>Controlled conditions</h3><p>LED lighting and climate controls let growers tailor the environment to the needs of each crop throughout the year.</p></article>
-      </div>
-    </section>
-
-    <div class="how" id="systems">
-      <div class="how-inner">
-        <div class="section-label">02 / From seed to harvest</div>
-        <h2>How does it work?</h2>
-        <p class="intro">Different farms use different technologies, but most follow a similar growing cycle.</p>
-        <div class="steps">
-          <article class="step"><div class="number">STEP 01</div><h3>Plant the seeds</h3><p>Seeds begin in trays or nursery areas, where young plants can develop.</p></article>
-          <article class="step"><div class="number">STEP 02</div><h3>Feed the roots</h3><p>In hydroponic systems, roots receive water mixed with carefully balanced nutrients.</p></article>
-          <article class="step"><div class="number">STEP 03</div><h3>Manage the climate</h3><p>LEDs, sensors and ventilation help maintain suitable light, temperature and humidity.</p></article>
-          <article class="step"><div class="number">STEP 04</div><h3>Harvest fresh</h3><p>When crops are ready, they are harvested, packed and distributed to customers.</p></article>
-        </div>
-      </div>
-    </div>
-
-    <section id="benefits">
-      <div class="section-label">03 / A balanced view</div>
-      <h2>Opportunities and challenges</h2>
-      <p class="intro">Vertical farming is a promising tool, not a universal replacement for outdoor agriculture. Its impact depends on crop choice, energy sources, technology and local conditions.</p>
-      <div class="balance">
-        <article>
-          <h3>🌿 Potential benefits</h3>
-          <ul><li>High production per unit of land through stacked growing areas.</li><li>Year-round production and less dependence on outdoor weather.</li><li>Recirculating systems can use water efficiently.</li><li>Growing near consumers may reduce transport distance and food loss.</li><li>Indoor environments can reduce exposure to some pests.</li></ul>
-        </article>
-        <article>
-          <h3>⚡ Important challenges</h3>
-          <ul><li>LED lighting, cooling and ventilation can require significant electricity.</li><li>Buildings, equipment and automation can be expensive to install.</li><li>Operations need technical skills and careful monitoring.</li><li>Not every crop is suitable or economical to grow indoors.</li><li>Climate benefits depend strongly on a low-carbon energy supply.</li></ul>
-        </article>
-      </div>
-    </section>
-
-    <div class="cta">
-      <div><h2>Rethink the way we grow.</h2><p>Vertical farming connects technology, agriculture and more resilient food systems.</p></div>
-      <a class="btn" href="#top">Back to top ↑</a>
-    </div>
-  </main>
-  <footer>ROOT/RISE · An introduction to vertical farming · Built for learning and exploration</footer>
-</body>
-</html>
+<header class="hero" id="inicio"><nav class="nav"><a class="brand" href="#inicio">ROOT<span>/</span>RISE</a><div class="nav-links"><a href="#concepto">Qué es</a><a href="#proceso">Cómo funciona</a><a href="#balance">Beneficios y retos</a></div><a class="lang" href="/en/">EN</a></nav>
+<div class="hero-inner"><div><div class="eyebrow">El futuro de los alimentos está creciendo</div><h1>Cultivar hacia arriba.<br>Cultivar mejor.</h1><p>La agricultura vertical produce cultivos en capas apiladas, generalmente en entornos controlados. Acerca los alimentos frescos a quienes los consumen y aprovecha mejor el espacio.</p><div class="actions"><a class="btn" href="#concepto">Explorar la agricultura vertical ↓</a><a class="btn secondary" href="#balance">Conocer el panorama</a></div></div>
+<div class="farm-art" role="img" aria-label="Ilustración de plantas que crecen en estanterías verticales"><div class="sun"></div><div class="tower"><div class="plant-row"><span class="plant">🌱</span><span class="plant">🥬</span><span class="plant">🌿</span></div><div class="shelf"></div><div class="plant-row"><span class="plant">🥬</span><span class="plant">🌱</span><span class="plant">🌿</span></div><div class="shelf"></div><div class="plant-row"><span class="plant">🌿</span><span class="plant">🥬</span><span class="plant">🌱</span></div><div class="shelf"></div><div class="plant-row"><span class="plant">🌱</span><span class="plant">🌿</span><span class="plant">🥬</span></div></div></div></div></header>
+<div class="stats" aria-label="Características principales"><div class="stat"><strong>Menos terreno</strong><span>Cultivar en altura, no solo en extensión</span></div><div class="stat"><strong>Alimentos cerca</strong><span>Posibles trayectos más cortos hasta el consumidor</span></div><div class="stat"><strong>Más control</strong><span>Regular la luz, el agua y el clima en interiores</span></div></div>
+<main><section id="concepto"><div class="section-label">01 / El concepto</div><h2>¿Qué es la agricultura vertical?</h2><p class="intro">Es una forma de producir cultivos en capas apiladas verticalmente, por lo general dentro de edificios, invernaderos o contenedores adaptados. En lugar de depender por completo de los campos al aire libre, los productores controlan factores como la iluminación, la temperatura, la humedad y los nutrientes.</p><div class="cards"><article class="card"><div class="icon">🏙️</div><h3>Granjas en nuevos espacios</h3><p>Edificios y espacios urbanos en desuso pueden convertirse en áreas productivas y acercar la agricultura a las ciudades.</p></article><article class="card"><div class="icon">💧</div><h3>Agua usada con precisión</h3><p>Muchos sistemas recirculan el agua y la llevan directamente a las raíces, lo que puede reducir su consumo frente a algunos métodos convencionales.</p></article><article class="card"><div class="icon">💡</div><h3>Condiciones controladas</h3><p>La iluminación LED y los sistemas de climatización permiten adaptar el entorno a las necesidades de cada cultivo durante todo el año.</p></article></div></section>
+<div class="how" id="proceso"><div class="how-inner"><div class="section-label">02 / De la semilla a la cosecha</div><h2>¿Cómo funciona?</h2><p class="intro">Cada granja puede utilizar tecnologías distintas, pero la mayoría sigue un ciclo de cultivo similar.</p><div class="steps"><article class="step"><div class="number">PASO 01</div><h3>Sembrar las semillas</h3><p>Las semillas comienzan en bandejas o viveros, donde se desarrollan las plantas jóvenes.</p></article><article class="step"><div class="number">PASO 02</div><h3>Nutrir las raíces</h3><p>En los sistemas hidropónicos, las raíces reciben agua con una mezcla equilibrada de nutrientes.</p></article><article class="step"><div class="number">PASO 03</div><h3>Controlar el clima</h3><p>Las luces LED, los sensores y la ventilación ayudan a mantener niveles adecuados de luz, temperatura y humedad.</p></article><article class="step"><div class="number">PASO 04</div><h3>Cosechar alimentos frescos</h3><p>Cuando los cultivos están listos, se cosechan, empacan y distribuyen a los consumidores.</p></article></div></div></div>
+<section id="balance"><div class="section-label">03 / Una mirada equilibrada</div><h2>Oportunidades y desafíos</h2><p class="intro">La agricultura vertical es una herramienta prometedora, no un reemplazo universal de la agricultura al aire libre. Su impacto depende del tipo de cultivo, la fuente de energía, la tecnología y las condiciones locales.</p><div class="balance"><article><h3>🌿 Beneficios potenciales</h3><ul><li>Alta producción por unidad de terreno gracias a las áreas de cultivo apiladas.</li><li>Producción durante todo el año y menor dependencia del clima exterior.</li><li>Los sistemas de recirculación pueden aprovechar el agua de manera eficiente.</li><li>Producir cerca de los consumidores puede reducir distancias de transporte y pérdidas de alimentos.</li><li>Los entornos interiores pueden disminuir la exposición a algunas plagas.</li></ul></article><article><h3>⚡ Retos importantes</h3><ul><li>La iluminación LED, la refrigeración y la ventilación pueden consumir mucha electricidad.</li><li>Los edificios, equipos y sistemas de automatización pueden requerir una inversión inicial elevada.</li><li>La operación exige conocimientos técnicos y supervisión constante.</li><li>No todos los cultivos son adecuados o rentables para producir en interiores.</li><li>El beneficio climático depende en gran medida de utilizar energía de bajas emisiones.</li></ul></article></div></section>
+<div class="cta"><div><h2>Repensemos cómo cultivamos.</h2><p>La agricultura vertical conecta tecnología, producción agrícola y sistemas alimentarios más resilientes.</p></div><a class="btn" href="#inicio">Volver al inicio ↑</a></div></main><footer>ROOT/RISE · Una introducción a la agricultura vertical · Aprender e imaginar nuevas formas de cultivar</footer>
+</body></html>
